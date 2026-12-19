@@ -11,7 +11,9 @@ import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const sourcePath = join(here, "POSTS.json");
-const outDir = resolve(process.argv[2] ?? ".");
+const outDir = resolve(
+  process.argv[2] ?? process.env.MAKEFUN_OUTPUT_DIR ?? ".",
+);
 
 function fail(message: string): never {
   console.error(`boost entry check failed: ${message}`);
